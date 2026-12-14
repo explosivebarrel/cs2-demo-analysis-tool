@@ -17,14 +17,30 @@ A self-hosted web application for analyzing CS2 (Counter-Strike 2) demo files. U
 
 ## Metrics
 
+### Match & Rating
+
 | Metric | Description |
 |--------|-------------|
-| **Rating 2.1 (approx)** | own approximation of the HLTV rating: weighted kill / survival / damage / KAST / impact sub-scores, normalized to 1.00 per match |
+| **Rating 2.1 (approx)** | Own approximation of the HLTV rating: weighted kill (0.30) / survival (0.25) / damage (0.20) / KAST (0.15) / impact (0.10) sub-scores, normalized to 1.00 per match |
 | **RWS** | Round Win Share — avg damage share in won rounds |
-| **KAST** | % of rounds with a Kill, Assist, Survival, or Trade |
-| **IMP** | Per-round impact score based on opening duels, multikills, clutches, saves |
+| **KAST** | % of rounds with a Kill, Assist, Survival, or Trade (5s trade window) |
+| **IMP** | Per-round impact score based on opening duels, multikills, clutches, and saves |
+| **ADR / HS%** | Enemy-only damage per round (no overkill inflation) and headshot kill percentage |
 
-Every rating-family metric also drives the benchmark tiers used across player pages. The [About page](http://localhost:8080/about) of a running instance documents all formulas and methodology; `METRICS.md` / `METRICS_SPEC.md` in the repo hold the engineering and semantic specs.
+### Aim & Duel Mechanics (firearms only)
+
+| Metric | Description |
+|--------|-------------|
+| **Time to First Shot / Reaction** | Time from enemy peek onset (speed > 30 u/s within 2s before shot) to first bullet |
+| **TTK** | Median time from first shot to kill in won duels (within 3s window) |
+| **First Bullet Accuracy** | % of duels where the opening bullet lands damage within 0.15s |
+| **Moving Shots / Ideal Strafes** | Shots fired above weapon stop threshold (> 50 u/s for rifles/snipers, > 170 u/s for pistols/SMGs) |
+| **Crosshair Placement** | % of duels where aim angle to target at peek onset is ≤ 25° |
+| **Overshoot / Undershoot** | Won duels where angular error crosses zero by > 10° vs monotonic error growth |
+| **Excellent Contacts** | Stopped (≤ 50 u/s) → first bullet hit (0.15s) → kill (2s) |
+| **Reload Errors** | Reloads triggered with > 5 bullets left in the magazine |
+
+Every metric drives the benchmark tiers (`weak` / `avg` / `good` / `elite`) used across player pages. The [About page](http://localhost:8080/about) of a running instance documents all formulas and methodology.
 
 ## Stack
 

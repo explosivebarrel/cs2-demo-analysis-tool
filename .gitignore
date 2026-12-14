@@ -40,7 +40,11 @@ Thumbs.db
 # Tool artifacts
 .codesearch.db/
 .playwright-mcp/
+.claude/
+.ruff_cache/
+.pytest_cache/
 memory/
+AGENTS.md
 
 # Debug screenshots
 heatmap-*.png
